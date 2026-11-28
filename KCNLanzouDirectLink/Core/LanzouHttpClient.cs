@@ -1,7 +1,7 @@
-﻿using KCNLanzouDirectLink.Models;
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Net;
 using System.Net.Http.Headers;
+using KCNLanzouDirectLink.Models;
 
 namespace KCNLanzouDirectLink.Core;
 
@@ -168,7 +168,7 @@ internal class LanzouHttpClient
 
         foreach (var header in original.Headers)
         {
-            if (header.Key.Equals("Cookie", StringComparison.OrdinalIgnoreCase)) 
+            if (header.Key.Equals("Cookie", StringComparison.OrdinalIgnoreCase))
                 continue;
 
             clone.Headers.TryAddWithoutValidation(header.Key, header.Value);
@@ -275,7 +275,7 @@ internal class LanzouHttpClient
     protected void AddWafCookie(Uri uri, string cookieStr)
     {
         var cookieParts = cookieStr.Split(new[] { '=' }, 2);
-        if (cookieParts.Length != 2) 
+        if (cookieParts.Length != 2)
             return;
 
         var name = cookieParts[0].Trim();
